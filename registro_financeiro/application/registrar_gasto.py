@@ -1,47 +1,63 @@
-import json
-
-from registro_financeiro.domain.entities import ControleFinanceiro
-from registro_financeiro.infrastructure.repository import RepositorioFinanceiro
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
+import json
+from registro_financeiro.domain.entities import ControleFinanceiro
+from registro_financeiro.infrastructure.repository import RepositorioFinanceiro
 
 
 class RegistrarGastoUser:
+
     def __init__(self, repository: RepositorioFinanceiro):
         self.repository = repository
 
-    def executar(self, titulo: str, valor: Decimal, descricao: str, data: date):
+    def executar(
+        self, titulo: str, valor: Decimal, descricao: str, data: date
+    ) -> ControleFinanceiro:
         novo_registro = ControleFinanceiro(
             titulo=titulo, valor=valor, descricao=descricao, data=data
         )
         self.repository.salvar_registro(novo_registro)
         return novo_registro
 
-    def _fluxo_registro(self) -> None:
+    def _fluxo_registro(self) -> str | None:
         titulo = input("Digite o titulo do gasto: ")
+
         try:
-            try:
-                valor = Decimal(input("Valor gastado: ").replace(",", "."))
-                descricao = input("Descreva o que gastou: ")
-                texto = input("Digite uma data (dd/mm/aaaa): ")
-                data = datetime.strptime(texto, "%d/%m/%Y").date()
-                gasto_salvo = self.registro_gasto_use.executar(
-                    titulo, valor, descricao, data
-                )
-                print(
-                    f"Sucesso! o {gasto_salvo.titulo} foi registrado com os seguintes valores: {gasto_salvo.valor} | {gasto_salvo.descricao} | {gasto_salvo.data}"
-                )
-            except ValueError as erro:
-                print(f"Erro ao registrar {erro}")
-        except InvalidOperation as erro:
-            print(f"Erro ao registrar {erro}")
+            valor = Decimal(input("Valor gastado: ").replace(",", "."))
+        except InvalidOperation:
+            print("Erro: Valor numérico inválido.")
+            return None
 
-    def _exibir_registro(self):
-        with open("financeiro.json", "r", encoding="utf-8") as f:
-            dados = json.load(f)
-            print(dados)
+        descricao = input("Descreva o que gastou: ")
+        texto = input("Digite uma data (dd/mm/aaaa): ")
 
-    def _exibir_soma_gasto(self):
-        with open("financeiro.json", "r", encoding="utf-8") as f:
-            total = sum(Decimal(linha.strip()) for linha in f if linha.strip())
-            print(total)
+        try:
+            data = datetime.strptime(texto, "%d/%m/%Y").date()
+        except ValueError:
+            print("Erro: Data inválida. Use o formato dd/mm/aaaa.")
+            return None
+
+        gasto_salvo = self.executar(
+            titulo=titulo, valor=valor, descricao=descricao, data=data
+        )
+        return (
+            f"Sucesso! O gasto '{gasto_salvo.titulo}' foi registrado: "
+            f"R$ {gasto_salvo.valor} | {gasto_salvo.descricao} | {gasto_salvo.data}"
+        )
+
+    def _exibir_registro(self) -> None:
+        try:
+            with open("financeiro.json", "r", encoding="utf-8") as f:
+                dados = json.load(f)
+                print(dados)
+        except FileNotFoundError:
+            print("Nenhum registro encontrado.")
+
+    def _exibir_soma_gasto(self) -> None:
+        try:
+            with open("financeiro.json", "r", encoding="utf-8") as f:
+                dados = json.load(f)
+                total = sum(Decimal(str(item["valor"])) for item in dados)
+                print(f"Total gasto: R$ {total:.2f}")
+        except (FileNotFoundError, KeyError, InvalidOperation) as erro:
+            print(f"Erro ao calcular soma: {erro}")

@@ -2,6 +2,7 @@ from registro_financeiro.application.registrar_gasto import RegistrarGastoUser
 from registro_financeiro.application.exibir_gasto import ExibirGasto
 from registro_financeiro.application.somar_gasto import SomarGastos
 from registro_financeiro.application.delete_gasto import DeleteGasto
+from registro_financeiro.infrastructure.repository import RepositorioFinanceiro
 
 
 class MenuCLI:
@@ -32,15 +33,17 @@ class MenuCLI:
                 print(f"o {self.registro_gasto_use} foi registrado com sucesso!")
 
             elif opcao == "2":
-                self.exibir.executar()
+                registro = self.exibir.executar()
+                print(f"{registro}")
 
             elif opcao == "3":
                 total = self.somar.executar_soma()
                 print(f"\nTotal de gastos: R$ {total:.2f}")
 
             elif opcao == "4":
-                self.delete.deletar_registro()
-                print(f"O registro {self.delete} foi deletado com sucesso!")
+                titulo_alvo = input("Digite o titulo que quer deletar: ")
+                self.delete.deletar_registro(titulo_alvo)
+                print(f"O titulo {titulo_alvo} foi removido com sucesso!")
 
             elif opcao == "0":
                 print("Saindo do programa...")

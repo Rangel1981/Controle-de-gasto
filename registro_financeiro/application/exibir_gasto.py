@@ -5,6 +5,6 @@ class ExibirGasto:
     def __init__(self, repository: RepositorioFinanceiro):
         self.repository = repository
 
-    def executar(self) -> None:
+    def executar(self) -> dict:
         dados = self.repository.mostrar_registro()
         return dados

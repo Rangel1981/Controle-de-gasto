@@ -8,7 +8,7 @@ class SomarGastos:
         self.repository = repository
 
     def executar_soma(self):
-        registros = self.repository.mostar_registro()
+        registros = self.repository.mostrar_registro()
 
         total = sum(Decimal(str(registro["valor"])) for registro in registros)
         return total

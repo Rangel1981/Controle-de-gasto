@@ -35,7 +35,7 @@ class RepositorioFinanceiro:
     def mostrar_registro(self) -> list[dict]:
         return self._ler_arquivo()
 
-    def remover_registro(self, titulo: str) -> bool:
+    def remover_registro(self, titulo: str) -> list[dict]:
         dados = self._ler_arquivo()
 
         if not dados:
