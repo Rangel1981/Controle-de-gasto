@@ -30,8 +30,6 @@ class RepositorioFinanceiro:
         conteudo = self.arquivo.read_text(encoding="utf-8")
         dados = json.loads(conteudo) if conteudo else []
 
-        # Migração automática: registros antigos que ainda não possuem ID
-        # recebem um UUID único na primeira leitura.
         alterado = False
         for item in dados:
             if not item.get("id"):
