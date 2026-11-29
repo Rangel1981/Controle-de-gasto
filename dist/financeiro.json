@@ -1,0 +1,23 @@
+[
+    {
+        "id": "5fef5c0a-f5f9-4a03-b2b9-7e72e7dd68ff",
+        "titulo": "Lanche",
+        "valor": "109.0",
+        "descricao": "Comprei dois lanches",
+        "data": "2026-11-28"
+    },
+    {
+        "id": "e81275c2-4f56-490f-86cf-2e8accf38d90",
+        "titulo": "Padaria",
+        "valor": "30.0",
+        "descricao": "comprei pão e bolo",
+        "data": "2026-11-29"
+    },
+    {
+        "id": "49f0a221-b983-4e96-a12c-20086cd81465",
+        "titulo": "Flamengo",
+        "valor": "400.0",
+        "descricao": "Comprei uma camisa do Fla",
+        "data": "2026-10-05"
+    }
+]

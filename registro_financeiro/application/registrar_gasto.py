@@ -1,12 +1,13 @@
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 import json
+from uuid import uuid4
+
 from registro_financeiro.domain.entities import ControleFinanceiro
 from registro_financeiro.infrastructure.repository import RepositorioFinanceiro
 
 
 class RegistrarGastoUser:
-
     def __init__(self, repository: RepositorioFinanceiro):
         self.repository = repository
 
@@ -14,14 +15,17 @@ class RegistrarGastoUser:
         self, titulo: str, valor: Decimal, descricao: str, data: date
     ) -> ControleFinanceiro:
         novo_registro = ControleFinanceiro(
-            titulo=titulo, valor=valor, descricao=descricao, data=data
+            id=str(uuid4()),
+            titulo=titulo,
+            valor=valor,
+            descricao=descricao,
+            data=data,
         )
         self.repository.salvar_registro(novo_registro)
         return novo_registro
 
     def _fluxo_registro(self) -> str | None:
         titulo = input("Digite o titulo do gasto: ")
-
         try:
             valor = Decimal(input("Valor gastado: ").replace(",", "."))
         except InvalidOperation:

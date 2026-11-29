@@ -7,9 +7,7 @@ from registro_financeiro.presentation.menu import MenuCLI
 
 
 def main() -> None:
-
     repositorio = RepositorioFinanceiro("financeiro.json")
-
     registro_gasto = RegistrarGastoUser(repositorio)
     exibir_gasto = ExibirGasto(repositorio)
     somar_gastos = SomarGastos(repositorio)
@@ -21,7 +19,6 @@ def main() -> None:
         somar=somar_gastos,
         delete=delete_gasto,
     )
-
     menu.iniciar()
 
 

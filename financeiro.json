@@ -3,6 +3,14 @@
         "titulo": "Ingresso",
         "valor": "308.0",
         "descricao": "Ingresso para o jogo do Flamengo",
-        "data": "2026-11-26"
+        "data": "2026-11-26",
+        "id": "6b4a47c1-7b2e-4481-8183-ba2f095a5bc7"
+    },
+    {
+        "titulo": "Padaria",
+        "valor": "20.0",
+        "descricao": "Comprei pão",
+        "data": "2026-11-29",
+        "id": "42b2c2e8-717f-4f26-a3a3-cf63fae505f6"
     }
 ]
